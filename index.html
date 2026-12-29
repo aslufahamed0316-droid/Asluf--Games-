@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASLUF GAMES</title>
+<style>
+:root{--bg:#111;--panel:#202020;--panel2:#292929;--line:#3b3b3b;--text:#f5f5f5;--muted:#aaa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#080808;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}.logo span{color:#aaa}
+nav{display:flex;gap:22px}nav a{color:#ddd;text-decoration:none;font-size:14px}
+.wrap{max-width:1180px;margin:24px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#333,#171717);border:1px solid #444;border-radius:18px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{color:#c6c6c6;margin:0 0 18px;line-height:1.5}
+.btn{border:0;border-radius:9px;padding:13px 22px;font-weight:800;cursor:pointer;background:#f3f3f3;color:#111}
+.btn.dark{background:#333;color:#fff;border:1px solid #555}.hero-mark{font-size:74px;color:#eee;opacity:.9}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0 0 16px}.sub{color:var(--muted);font-size:13px}
+.ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rating{background:var(--panel2);border:1px solid #444;border-radius:10px;padding:16px 10px;text-align:center}
+.rating .icon{font-size:28px}.rating strong{display:block;font-size:22px;margin:7px 0 3px}.rating small{color:#bbb}
+.friend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.friend{background:var(--panel2);border:1px solid #444;border-radius:10px;padding:17px 8px;text-align:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:#ddd;color:#111;display:grid;place-items:center;font-size:23px;margin:0 auto 9px}
+.friend b{font-size:13px}.history-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #383838}
+.history-row:last-child{border:0}.clock{font-size:23px;color:#eee}.player{flex:1}.player small{display:block;color:#aaa;margin-top:4px}
+.score{color:#ddd;font-size:13px}.activity{background:#191919;border:1px solid #383838;border-radius:11px;padding:16px;margin-bottom:12px}
+.activity strong{display:block;margin:8px 0}.activity p{color:#bbb;margin:5px 0}
+.full{width:100%;margin-top:14px;font-size:16px}
+footer{text-align:center;color:#888;padding:28px 10px;font-size:12px}
+@media(max-width:760px){nav{gap:10px}nav a{font-size:12px}.grid{grid-template-columns:1fr}.hero-mark{font-size:48px}.hero{padding:22px}.friend-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){header{padding:0 14px}.logo{font-size:17px}nav a:nth-child(2){display:none}.ratings{gap:6px}.rating{padding:12px 4px}.rating strong{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ASLUF <span>GAMES</span></div>
+  <nav><a href="#home">Home</a><a href="#friends">Friends</a><a href="#history">Games</a><a href="#about">About</a></nav>
+</header>
+<main class="wrap" id="home">
+  <section class="hero">
+    <div><div class="sub">WELCOME TO ASLUF CHESS</div><h1>Think. Play. Improve.</h1>
+      <p>Play chess, practise your skills and challenge your friends.<br>Created by ASLUF_AHAMED_0316</p>
+      <button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">PLAY NOW</button>
+    </div><div class="hero-mark">♔</div>
+  </section>
+  <div class="grid">
+    <div>
+      <section class="panel"><h2>Recommended Match</h2><div class="activity"><div class="sub">YOUR NEXT CHALLENGE</div><strong>Ready for a new game?</strong><p>Start a local practice match. Online matchmaking is coming later.</p><button class="btn dark" onclick="alert('Online matchmaking is coming soon.');">Find a Match</button></div></section>
+      <section class="panel"><h2>Ratings</h2><div class="ratings">
+        <div class="rating"><div class="icon">◷</div><strong>100</strong><small>Rapid</small></div>
+        <div class="rating"><div class="icon">♟</div><strong>—</strong><small>Bullet</small></div>
+        <div class="rating"><div class="icon">⚡</div><strong>—</strong><small>Blitz</small></div>
+      </div></section>
+      <section class="panel" id="friends"><h2>Friends</h2><div class="friend-grid">
+        <div class="friend"><div class="avatar">♙</div><b>Find Friends</b></div>
+        <div class="friend"><div class="avatar">♞</div><b>Challenge</b></div>
+        <div class="friend"><div class="avatar">▦</div><b>Share Profile</b></div>
+      </div></section>
+      <section class="panel" id="game"><h2>Play Chess</h2><div class="activity"><strong>ASLUF CHESS</strong><p>This starter page is a visual website prototype. A complete legal-move chess game and online features will be added in later stages.</p><button class="btn full" onclick="alert('Chess game module is the next development stage.')">PLAY CHESS</button></div></section>
+    </div>
+    <div>
+      <section class="panel" id="history"><h2>Game History <span class="sub">0</span></h2>
+        <div class="history-row"><span class="clock">◷</span><div class="player"><b>No games yet</b><small>Your completed matches will appear here.</small></div><span class="score">—</span></div>
+        <div class="history-row"><span class="clock">♟</span><div class="player"><b>Practice</b><small>Play to start your history.</small></div><span class="score">—</span></div>
+        <button class="btn dark full">VIEW ALL GAMES</button>
+      </section>
+      <section class="panel"><h2>Activity Feed</h2><div class="activity" style="text-align:center;padding:30px 15px"><div style="font-size:32px">♟ ♟</div><strong>Chess is Better With Friends!</strong><p>Add friends to see their posts, games and milestones.</p><button class="btn dark">FIND FRIENDS</button></div></section>
+      <section class="panel"><h2>Coming Soon</h2>
+        <div class="history-row"><span class="clock">♙</span><div class="player"><b>Online Multiplayer</b><small>Play with people worldwide</small></div></div>
+        <div class="history-row"><span class="clock">♘</span><div class="player"><b>AI Opponents</b><small>Practice at different levels</small></div></div>
+        <div class="history-row"><span class="clock">♕</span><div class="player"><b>Tournaments & Rankings</b><small>Compete and improve</small></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="about">ASLUF GAMES · Created by ASLUF_AHAMED_0316 · Black & white design</footer>
+</body>
+</html>
